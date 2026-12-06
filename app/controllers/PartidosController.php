@@ -16,10 +16,16 @@ class PartidosController extends Controller {
 
     public function index(): void {
         $this->requiereLogin();
-        $partidos = $this->partidoModel->obtenerTodos();
+
+        $equipoId = enteroPositivo(get('equipo_id'));
+        $equipos = $this->equipoModel->obtenerTodos();
+        $partidos = $this->partidoModel->obtenerFiltrados($equipoId);
+
         $this->view('partidos/index', [
-            'titulo' => 'Listado de Partidos',
-            'partidos' => $partidos
+            'titulo'   => 'Listado de Partidos',
+            'partidos' => $partidos,
+            'equipos'  => $equipos,
+            'equipoId' => $equipoId,
         ]);
     }
 
