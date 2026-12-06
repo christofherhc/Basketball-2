@@ -70,6 +70,19 @@ class Equipo extends Model {
     }
 
     /**
+     * Busca equipos por nombre usando consulta preparada
+     */
+    public function buscar(string $termino): array {
+        $sql = "SELECT * FROM {$this->tabla}
+                WHERE nombre LIKE :nombre
+                ORDER BY nombre ASC";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindValue(':nombre', '%' . $termino . '%', PDO::PARAM_STR);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    /**
      * Indica si ya existe un equipo con ese nombre.
      *
      * El índice UNIQUE (nombre) lo impide de todos modos, pero comprobarlo
