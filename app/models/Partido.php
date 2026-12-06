@@ -29,11 +29,7 @@ class Partido extends Model {
         $stmt->bindValue(':pv', $puntosVisitante, PDO::PARAM_INT);
         $stmt->bindValue(':fecha', $fecha, PDO::PARAM_STR);
         $stmt->bindValue(':id', $id, PDO::PARAM_INT);
-        // execute() devuelve true aunque no se modifique ninguna fila.
-        // rowCount() dice si el registro existía, PERO MySQL cuenta filas
-        // *cambiadas*, no filas *encontradas*: si se guarda un partido sin
-        // tocar nada, rowCount() es 0 aunque el partido exista de sobra.
-        // Por eso, cuando no cambia nada, se pregunta aparte si el id existe.
+
         if (!$stmt->execute()) {
             return false;
         }
@@ -44,14 +40,28 @@ class Partido extends Model {
     }
 
     public function obtenerTodos(): array {
+        return $this->obtenerFiltrados(null);
+    }
+
+    public function obtenerFiltrados(?int $equipoId = null): array {
         $sql = "SELECT p.*, 
                        el.nombre AS nombre_local, 
                        ev.nombre AS nombre_visitante
                 FROM {$this->tabla} p
                 LEFT JOIN equipos el ON el.id = p.equipo_local_id
-                LEFT JOIN equipos ev ON ev.id = p.equipo_visitante_id
-                ORDER BY p.fecha DESC";
+                LEFT JOIN equipos ev ON ev.id = p.equipo_visitante_id";
+
+        if ($equipoId !== null) {
+            $sql .= " WHERE p.equipo_local_id = :equipo_local OR p.equipo_visitante_id = :equipo_visitante";
+        }
+
+        $sql .= " ORDER BY p.fecha DESC";
+
         $stmt = $this->db->prepare($sql);
+        if ($equipoId !== null) {
+            $stmt->bindValue(':equipo_local', $equipoId, PDO::PARAM_INT);
+            $stmt->bindValue(':equipo_visitante', $equipoId, PDO::PARAM_INT);
+        }
         $stmt->execute();
         return $stmt->fetchAll();
     }
@@ -63,8 +73,7 @@ class Partido extends Model {
                 FROM {$this->tabla} p
                 LEFT JOIN equipos el ON el.id = p.equipo_local_id
                 LEFT JOIN equipos ev ON ev.id = p.equipo_visitante_id
-                WHERE p.id = :id
-                LIMIT 1";
+                WHERE p.id = :id LIMIT 1";
         $stmt = $this->db->prepare($sql);
         $stmt->bindValue(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
