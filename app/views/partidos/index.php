@@ -26,10 +26,16 @@
     </div>
 
     <button type="submit" class="btn">Filtrar</button>
+
+    <?php if (!empty($equipoId)): ?>
+        <a href="<?= BASE_URL ?>?controller=Partidos&action=index" class="btn btn-secondary">Limpiar filtro</a>
+    <?php endif; ?>
 </form>
 
 <?php if (empty($partidos)): ?>
-    <p class="text-center">No hay partidos registrados.</p>
+    <p class="text-center">
+        <?= !empty($equipoId) ? 'No hay partidos registrados para el equipo seleccionado.' : 'No hay partidos registrados.' ?>
+    </p>
 <?php else: ?>
     <table>
         <thead>
