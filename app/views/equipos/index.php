@@ -2,6 +2,12 @@
 
 <div class="actions">
     <a href="<?= BASE_URL ?>?controller=Equipos&action=crear" class="btn">+ Nuevo Equipo</a>
+    <form action="<?= BASE_URL ?>" method="GET" class="inline-form">
+        <input type="hidden" name="controller" value="Equipos">
+        <input type="hidden" name="action" value="index">
+        <input type="text" name="q" value="<?= e($busqueda ?? '') ?>" placeholder="Buscar por nombre o ciudad...">
+        <button type="submit" class="btn">Buscar</button>
+    </form>
 </div>
 
 <?php if (empty($equipos)): ?>
