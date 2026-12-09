@@ -70,14 +70,16 @@ class Equipo extends Model {
     }
 
     /**
-     * Busca equipos por nombre usando consulta preparada
+     * Busca equipos por nombre o ciudad usando consulta preparada
      */
     public function buscar(string $termino): array {
         $sql = "SELECT * FROM {$this->tabla}
-                WHERE nombre LIKE :nombre
+                WHERE nombre LIKE :nombre OR ciudad LIKE :ciudad
                 ORDER BY nombre ASC";
         $stmt = $this->db->prepare($sql);
-        $stmt->bindValue(':nombre', '%' . $termino . '%', PDO::PARAM_STR);
+        $patron = '%' . $termino . '%';
+        $stmt->bindValue(':nombre', $patron, PDO::PARAM_STR);
+        $stmt->bindValue(':ciudad', $patron, PDO::PARAM_STR);
         $stmt->execute();
         return $stmt->fetchAll();
     }
