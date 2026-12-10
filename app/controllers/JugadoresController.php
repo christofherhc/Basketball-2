@@ -19,6 +19,7 @@ class JugadoresController extends Controller {
         $jugadores = $this->jugadorModel->obtenerTodos();
         $this->view('jugadores/index', [
             'titulo' => 'Listado de Jugadores',
+            'equipos' => $this->equipoModel->obtenerTodos(),
             'jugadores' => $jugadores
         ]);
     }
