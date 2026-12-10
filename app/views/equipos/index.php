@@ -11,7 +11,11 @@
 </div>
 
 <?php if (empty($equipos)): ?>
-    <p class="text-center">No hay equipos registrados aún.</p>
+    <?php if (!empty($busqueda)): ?>
+        <p class="text-center">No se encontraron equipos que coincidan con "<?= e($busqueda) ?>".</p>
+    <?php else: ?>
+        <p class="text-center">No hay equipos registrados aún.</p>
+    <?php endif; ?>
 <?php else: ?>
     <table>
         <thead>
