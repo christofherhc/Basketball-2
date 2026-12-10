@@ -16,9 +16,16 @@ class JugadoresController extends Controller {
 
     public function index(): void {
         $this->requiereLogin();
+        $valor = $_GET['equipo_id'] ?? '';
+        $equipoId = $valor === '' ? null : enteroPositivo($valor);
+        if ($valor !== '' && $equipoId === null) {
+            flashError('El equipo indicado no es válido. Se muestran todos los jugadores.');
+        }
+
         $jugadores = $this->jugadorModel->obtenerTodos();
         $this->view('jugadores/index', [
             'titulo' => 'Listado de Jugadores',
+            'equipoId' => $equipoId,
             'equipos' => $this->equipoModel->obtenerTodos(),
             'jugadores' => $jugadores
         ]);
