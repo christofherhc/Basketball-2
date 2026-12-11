@@ -7,6 +7,9 @@
         <input type="hidden" name="action" value="index">
         <input type="text" name="q" value="<?= e($busqueda ?? '') ?>" placeholder="Buscar por nombre o ciudad...">
         <button type="submit" class="btn">Buscar</button>
+        <?php if (!empty($busqueda)): ?>
+            <a href="<?= BASE_URL ?>?controller=Equipos&action=index" class="btn btn-secondary">Limpiar</a>
+        <?php endif; ?>
     </form>
 </div>
 
