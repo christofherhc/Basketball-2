@@ -22,7 +22,7 @@ class JugadoresController extends Controller {
             flashError('El equipo indicado no es válido. Se muestran todos los jugadores.');
         }
 
-        $jugadores = $this->jugadorModel->obtenerTodos();
+        $jugadores = $this->jugadorModel->obtenerTodos($equipoId);
         $this->view('jugadores/index', [
             'titulo' => 'Listado de Jugadores',
             'equipoId' => $equipoId,
