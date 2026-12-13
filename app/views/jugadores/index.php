@@ -9,6 +9,7 @@
     <input type="hidden" name="action" value="index">
     <label for="equipo_id">Equipo</label>
     <select name="equipo_id" id="equipo_id">
+        <option value="">Todos</option>
         <?php foreach ($equipos as $equipo): ?>
             <option value="<?= e($equipo['id']) ?>">
                 <?= e($equipo['nombre']) ?>
