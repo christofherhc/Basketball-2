@@ -11,7 +11,7 @@
     <select name="equipo_id" id="equipo_id">
         <option value="">Todos</option>
         <?php foreach ($equipos as $equipo): ?>
-            <option value="<?= e($equipo['id']) ?>">
+            <option value="<?= e($equipo['id']) ?>"<?= $equipoId === (int)$equipo['id'] ? ' selected' : '' ?>>
                 <?= e($equipo['nombre']) ?>
             </option>
         <?php endforeach; ?>
