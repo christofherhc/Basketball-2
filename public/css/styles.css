@@ -248,3 +248,37 @@ footer {
 .btn-link:hover {
     color: #1a252f;
 }
+
+nav button,
+nav form button {
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: underline;
+}
+
+nav button:hover,
+nav form button:hover {
+    opacity: 0.85;
+}
+
+header h1 {
+    color: #ffffff;
+}
+
+nav button,
+nav form button {
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: underline;
+}
+
+nav button:hover,
+nav form button:hover {
+    opacity: 0.85;
+}
