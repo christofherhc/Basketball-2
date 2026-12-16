@@ -20,7 +20,9 @@
 </form>
 
 <?php if (empty($jugadores)): ?>
-    <p class="text-center">No hay jugadores registrados aún.</p>
+    <p class="text-center">
+        <?= $equipoId === null ? 'No hay jugadores registrados aún.' : 'Este equipo no tiene jugadores.' ?>
+    </p>
 <?php else: ?>
     <table>
         <thead>
