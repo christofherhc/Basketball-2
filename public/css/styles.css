@@ -99,6 +99,23 @@ form {
     margin: 0 auto;
 }
 
+.filtro-jugadores {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+}
+
+.filtro-jugadores label {
+    margin: 0;
+}
+
+.filtro-jugadores select {
+    flex: 1 1 14rem;
+    min-width: 0;
+}
+
 .form-group {
     margin-bottom: 1.5rem;
 }
