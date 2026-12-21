@@ -7,7 +7,7 @@ Copia la carpeta `ProyectoBasket` completa a tu carpeta de servidores:
 ```text
 C:\xampp\htdocs\            (Windows)
 /opt/lampp/htdocs/          (Linux)
-/Applications/XAMPP/htdocs/ (macOS)
+/Applications/XAMPP/htdocs/ (macOS).
 ```
 
 El nombre de la carpeta es libre: **la URL base se detecta sola**, no hay que cambiar nada en el código.
