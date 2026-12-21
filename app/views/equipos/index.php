@@ -7,14 +7,14 @@
         <input type="hidden" name="action" value="index">
         <input type="text" name="q" value="<?= e($busqueda ?? '') ?>" placeholder="Buscar por nombre o ciudad...">
         <button type="submit" class="btn">Buscar</button>
-        <?php if (!empty($busqueda)): ?>
+        <?php if ($busqueda !== ''): ?>
             <a href="<?= BASE_URL ?>?controller=Equipos&action=index" class="btn btn-secondary">Limpiar</a>
         <?php endif; ?>
     </form>
 </div>
 
 <?php if (empty($equipos)): ?>
-    <?php if (!empty($busqueda)): ?>
+    <?php if ($busqueda !== ''): ?>
         <p class="text-center">No se encontraron equipos que coincidan con "<?= e($busqueda) ?>".</p>
     <?php else: ?>
         <p class="text-center">No hay equipos registrados aún.</p>
