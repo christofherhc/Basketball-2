@@ -13,7 +13,7 @@ class EquiposController extends Controller {
 
     public function index(): void {
         $this->requiereLogin();
-        $busqueda = trim((string)($_GET['q'] ?? ''));
+        $busqueda = trim(get('q'));
         $equipos = $busqueda !== ''
             ? $this->equipoModel->buscar($busqueda)
             : $this->equipoModel->obtenerTodos();
