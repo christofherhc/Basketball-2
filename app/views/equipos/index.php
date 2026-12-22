@@ -2,10 +2,23 @@
 
 <div class="actions">
     <a href="<?= BASE_URL ?>?controller=Equipos&action=crear" class="btn">+ Nuevo Equipo</a>
+    <form action="<?= BASE_URL ?>" method="GET" class="inline-form">
+        <input type="hidden" name="controller" value="Equipos">
+        <input type="hidden" name="action" value="index">
+        <input type="text" name="q" value="<?= e($busqueda ?? '') ?>" placeholder="Buscar por nombre o ciudad...">
+        <button type="submit" class="btn">Buscar</button>
+        <?php if ($busqueda !== ''): ?>
+            <a href="<?= BASE_URL ?>?controller=Equipos&action=index" class="btn btn-secondary">Limpiar</a>
+        <?php endif; ?>
+    </form>
 </div>
 
 <?php if (empty($equipos)): ?>
-    <p class="text-center">No hay equipos registrados aún.</p>
+    <?php if ($busqueda !== ''): ?>
+        <p class="text-center">No se encontraron equipos que coincidan con "<?= e($busqueda) ?>".</p>
+    <?php else: ?>
+        <p class="text-center">No hay equipos registrados aún.</p>
+    <?php endif; ?>
 <?php else: ?>
     <table>
         <thead>
