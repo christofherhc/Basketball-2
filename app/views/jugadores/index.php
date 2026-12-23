@@ -24,6 +24,7 @@
         <?= $equipoId === null ? 'No hay jugadores registrados aún.' : 'Este equipo no tiene jugadores.' ?>
     </p>
 <?php else: ?>
+    <div class="tabla-scroll" role="region" aria-label="Jugadores" tabindex="0">
     <table>
         <thead>
             <tr>
@@ -56,4 +57,5 @@
             <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 <?php endif; ?>

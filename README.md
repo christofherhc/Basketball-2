@@ -1,68 +1,72 @@
-# Proyecto Liga de Básquetbol
+# Liga de Básquetbol
 
-Práctica Calificada 1: Gestión de una liga de básquetbol desarrollada en PHP vanilla con arquitectura MVC ligera y MySQL/MariaDB.
+Aplicación web educativa para gestionar una liga de básquetbol. Permite registrar usuarios, administrar equipos y jugadores, guardar los resultados de los partidos y consultar la tabla de posiciones. Al editar o eliminar un resultado, las estadísticas se actualizan.
 
-## Objetivo de aprendizaje
+El proyecto usa PHP con una arquitectura de modelo, vista y controlador (MVC). La aplicación se conecta a MySQL o MariaDB mediante PDO.
 
-Este proyecto está diseñado para aprender desarrollo web paso a paso:
-- Arquitectura MVC sencilla y legible
-- PHP + PDO + MySQL
-- Control de versiones Git (ramas por funcionalidad, commits atómicos)
-- CRUD, relaciones entre tablas, sesiones y autenticación
-- Documentación técnica
+## Integrantes
 
-## Requisitos
+| Integrante | Funcionalidad |
+| --- | --- |
+| Integrante A | Buscar equipos por nombre o ciudad y limpiar la búsqueda para recuperar el listado completo. |
+| Integrante B | Filtrar jugadores por equipo, conservar la selección y avisar cuando el equipo no tiene jugadores. |
+| Integrante C | Filtrar partidos por equipo, tanto de local como de visitante, y volver a mostrar todos los encuentros. |
 
-- [XAMPP](https://www.apachefriends.org/es/index.html)
-- MySQL/MariaDB
-- Git
+## Ejecución local con XAMPP
 
-## Instalación y ejecución
+Necesitas [XAMPP](https://www.apachefriends.org/es/index.html) con Apache, PHP 8.x y MySQL o MariaDB. PHP debe tener activas las extensiones `pdo_mysql` y `mbstring`.
 
-1. **Clonar o ubicar el proyecto**
+### 1. Preparar la carpeta
 
-   Colocar la carpeta `ProyectoBasket/` donde se quiera, por ejemplo en `htdocs/`.
+Copia la carpeta completa del proyecto dentro de `htdocs` y llámala `Basketball-2`. Conserva los archivos ocultos, incluidos [`.htaccess`](.htaccess) y [`public/.htaccess`](public/.htaccess).
 
-2. **Crear la base de datos**
+| Sistema | Ubicación del proyecto |
+| --- | --- |
+| Windows | `C:\xampp\htdocs\Basketball-2\` |
+| Linux | `/opt/lampp/htdocs/Basketball-2/` |
+| macOS | `/Applications/XAMPP/htdocs/Basketball-2/` |
 
-   - Abrir phpMyAdmin (o MySQL CLI)
-   - Crear base de datos: `liga_basquet`
-   - Importar `database/schema.sql`
-   - (Opcional) Importar `database/seeds.sql`
+Inicia **Apache** y **MySQL** desde el panel de XAMPP.
 
-3. **Configurar conexión a BD**
+### 2. Crear la base de datos
 
-   Editar `app/config/config.php` si es necesario (usuario/contraseña/host/nombre BD). Por defecto para XAMPP: `root`, contraseña vacía, BD `liga_basquet`.
+1. Abre [phpMyAdmin](http://localhost/phpmyadmin/) y selecciona **Importar** en la página principal.
+2. Selecciona [`database/schema.sql`](database/schema.sql) y ejecuta la importación. El script crea la base `liga_basquet` y sus tablas.
+3. Si quieres probar los filtros con datos de ejemplo, importa después [`database/seeds.sql`](database/seeds.sql). Usa una base de práctica para evitar mezclar estos registros con datos propios.
 
-4. **Elegir cómo servir la aplicación**
+También puedes importar los archivos desde la raíz del proyecto en Bash o Git Bash si el comando `mysql` está disponible. La segunda línea es opcional.
 
-   La carpeta `public/` contiene el front controller y los recursos públicos.
-   Hay dos formas de servirla:
+```bash
+mysql -u root < database/schema.sql
+mysql -u root < database/seeds.sql
+```
 
-   - **Con un VirtualHost** (lo recomendado, URLs limpias):
+### 3. Revisar la conexión
 
-     ```apache
-     <VirtualHost *:80>
-         DocumentRoot "C:/xampp/htdocs/ProyectoBasket/public"
-         ServerName ligabasquet.local
-     </VirtualHost>
-     ```
+En [`app/config/config.php`](app/config/config.php), los valores predeterminados son `localhost`, base `liga_basquet`, usuario `root` y contraseña vacía. Si tu instalación utiliza otras credenciales, ajusta la configuración local. Para importar por consola con contraseña, añade `-p` después del usuario.
 
-   - **Sin tocar la configuración**, dejando el proyecto completo dentro de
-     `htdocs/` y entrando por `http://localhost/ProyectoBasket/`. El `index.php`
-     de la raíz delega en `public/index.php`, y el `.htaccess` de la raíz
-     bloquea `app/`, `database/`, `doc/`, `vault/`, `tests/` y `.git/`.
+### 4. Entrar y comprobar el funcionamiento
 
-   ⚠️ **Por qué importa:** si el proyecto entero queda bajo el DocumentRoot sin
-   el `.htaccess`, cualquiera podría descargar `database/seeds.sql` (con los
-   hashes de las contraseñas de prueba) y el código fuente completo desde `.git/`.
+Abre [http://localhost/Basketball-2/](http://localhost/Basketball-2/). Si usaste otro nombre de carpeta o puerto de Apache, adapta la dirección.
 
-5. **Ejecutar**
+- **Sin datos de ejemplo**, selecciona **Registrarse**, crea una cuenta e inicia sesión. Crea primero los equipos para poder asignarles jugadores y registrar partidos.
+- **Con datos de ejemplo**, ingresa con `demo@liga.com` y la contraseña `password`. Esta cuenta está destinada únicamente a pruebas locales.
 
-   Con VirtualHost: `http://ligabasquet.local/`.
-   Sin él: `http://localhost/ProyectoBasket/`.
-   La ruta con `/public/` también sigue funcionando.
+Para comprobar los tres filtros con los datos de ejemplo, busca **San Francisco** en Equipos. Debe aparecer Golden State Warriors. Después selecciona **Los Lakers** en Jugadores y en Partidos. En una instalación nueva verás tres jugadores y dos partidos, uno como local y otro como visitante.
 
-## Licencia/uso
+## Pruebas automatizadas
 
-Proyecto educativo para fines de aprendizaje.
+Desde la raíz del proyecto, ejecuta los comandos con PHP 8.x. En Linux con XAMPP puedes sustituir `php` por `/opt/lampp/bin/php`.
+
+```bash
+php tests/filtroJugadores.php
+php tests/FiltroPartidosPorEquipoTest.php
+```
+
+La prueba de jugadores usa SQLite en memoria y requiere `pdo_sqlite`. La prueba de partidos consulta la base configurada y requiere MySQL o MariaDB activo. Incluye partidos de ejemplo para comprobar el filtro por equipo.
+
+## Solución de problemas
+
+- **No cargan los estilos.** Comprueba que Apache tenga habilitado `mod_rewrite` y permita las reglas de `.htaccess`. También puedes abrir [la entrada de public](http://localhost/Basketball-2/public/).
+- **Error de conexión.** Verifica que MySQL esté activo, que exista `liga_basquet` y que las credenciales coincidan con tu instalación.
+- **Configuración de Apache.** Si usas un VirtualHost, apunta su `DocumentRoot` a la carpeta `public/`. Evita exponer al navegador los archivos de configuración, los scripts SQL y el historial de Git.
