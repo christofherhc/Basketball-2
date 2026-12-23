@@ -4,9 +4,27 @@
     <a href="<?= BASE_URL ?>?controller=Jugadores&action=crear" class="btn">+ Nuevo Jugador</a>
 </div>
 
+<form method="get" action="<?= BASE_URL ?>" class="filtro-jugadores">
+    <input type="hidden" name="controller" value="Jugadores">
+    <input type="hidden" name="action" value="index">
+    <label for="equipo_id">Equipo</label>
+    <select name="equipo_id" id="equipo_id">
+        <option value="">Todos</option>
+        <?php foreach ($equipos as $equipo): ?>
+            <option value="<?= e($equipo['id']) ?>"<?= $equipoId === (int)$equipo['id'] ? ' selected' : '' ?>>
+                <?= e($equipo['nombre']) ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+    <button type="submit" class="btn">Filtrar</button>
+</form>
+
 <?php if (empty($jugadores)): ?>
-    <p class="text-center">No hay jugadores registrados aún.</p>
+    <p class="text-center">
+        <?= $equipoId === null ? 'No hay jugadores registrados aún.' : 'Este equipo no tiene jugadores.' ?>
+    </p>
 <?php else: ?>
+    <div class="tabla-scroll" role="region" aria-label="Jugadores" tabindex="0">
     <table>
         <thead>
             <tr>
@@ -39,4 +57,5 @@
             <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 <?php endif; ?>

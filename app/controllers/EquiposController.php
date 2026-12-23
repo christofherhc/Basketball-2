@@ -13,10 +13,14 @@ class EquiposController extends Controller {
 
     public function index(): void {
         $this->requiereLogin();
-        $equipos = $this->equipoModel->obtenerTodos();
+        $busqueda = trim(get('q'));
+        $equipos = $busqueda !== ''
+            ? $this->equipoModel->buscar($busqueda)
+            : $this->equipoModel->obtenerTodos();
         $this->view('equipos/index', [
             'titulo' => 'Listado de Equipos',
-            'equipos' => $equipos
+            'equipos' => $equipos,
+            'busqueda' => $busqueda
         ]);
     }
 

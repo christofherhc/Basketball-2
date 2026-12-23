@@ -52,12 +52,18 @@ class Jugador extends Model {
         return $this->obtenerPorId($id) !== null;
     }
 
-    public function obtenerTodos(): array {
+    public function obtenerTodos(?int $equipoId = null): array {
         $sql = "SELECT j.*, e.nombre AS nombre_equipo 
                 FROM {$this->tabla} j 
-                LEFT JOIN equipos e ON e.id = j.equipo_id 
-                ORDER BY j.nombre ASC";
+                LEFT JOIN equipos e ON e.id = j.equipo_id";
+        if ($equipoId !== null) {
+            $sql .= " WHERE j.equipo_id = :equipo_id";
+        }
+        $sql .= " ORDER BY j.nombre ASC";
         $stmt = $this->db->prepare($sql);
+        if ($equipoId !== null) {
+            $stmt->bindValue(':equipo_id', $equipoId, PDO::PARAM_INT);
+        }
         $stmt->execute();
         return $stmt->fetchAll();
     }
