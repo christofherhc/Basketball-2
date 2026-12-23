@@ -8,9 +8,9 @@ El proyecto usa PHP con una arquitectura de modelo, vista y controlador (MVC). L
 
 | Integrante | Funcionalidad |
 | --- | --- |
-| Integrante A | Buscar equipos por nombre o ciudad y limpiar la búsqueda para recuperar el listado completo. |
-| Integrante B | Filtrar jugadores por equipo, conservar la selección y avisar cuando el equipo no tiene jugadores. |
-| Integrante C | Filtrar partidos por equipo, tanto de local como de visitante, y volver a mostrar todos los encuentros. |
+| Christofher Hurtado Castillo (Integrante A) | Buscar equipos por nombre o ciudad y limpiar la búsqueda para recuperar el listado completo. |
+| Maria Esther Zapata Salas (Integrante B) | Filtrar jugadores por equipo, conservar la selección y avisar cuando el equipo no tiene jugadores. |
+| Salvador Ricardo Ocampo Torres (Integrante C) | Filtrar partidos por equipo, tanto de local como de visitante, y volver a mostrar todos los encuentros. |
 
 ## Ejecución local con XAMPP
 
