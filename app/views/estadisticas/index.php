@@ -5,6 +5,7 @@
 <?php if (empty($stats)): ?>
     <p>No hay datos para calcular estadísticas.</p>
 <?php else: ?>
+    <div class="tabla-scroll" role="region" aria-label="Tabla de posiciones" tabindex="0">
     <table>
         <thead>
             <tr>
@@ -35,6 +36,7 @@
             <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 <?php endif; ?>
 
 <h2 style="margin-top:2rem">Últimos Partidos</h2>
@@ -42,6 +44,7 @@
 <?php if (empty($partidos)): ?>
     <p>No hay partidos registrados.</p>
 <?php else: ?>
+    <div class="tabla-scroll" role="region" aria-label="Últimos partidos" tabindex="0">
     <table>
         <thead>
             <tr>
@@ -68,4 +71,5 @@
             <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 <?php endif; ?>

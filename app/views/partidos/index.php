@@ -9,11 +9,11 @@
     <a href="<?= BASE_URL ?>?controller=Partidos&action=crear" class="btn">+ Registrar Partido</a>
 </div>
 
-<form action="<?= BASE_URL ?>" method="GET" class="inline-form" style="margin-bottom: 1.5rem; display: flex; gap: 0.75rem; align-items: end; flex-wrap: wrap;">
+<form action="<?= BASE_URL ?>" method="GET" class="filtro-partidos">
     <input type="hidden" name="controller" value="Partidos">
     <input type="hidden" name="action" value="index">
 
-    <div class="form-group" style="margin-bottom: 0;">
+    <div class="form-group">
         <label for="equipo_id">Filtrar por equipo</label>
         <select id="equipo_id" name="equipo_id" onchange="this.form.submit()">
             <option value="">-- Todos los equipos --</option>
@@ -37,6 +37,7 @@
         <?= !empty($equipoId) ? 'No hay partidos registrados para el equipo seleccionado.' : 'No hay partidos registrados.' ?>
     </p>
 <?php else: ?>
+    <div class="tabla-scroll" role="region" aria-label="Partidos" tabindex="0">
     <table>
         <thead>
             <tr>
@@ -82,4 +83,5 @@
             <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 <?php endif; ?>
